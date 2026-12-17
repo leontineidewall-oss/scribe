@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>scribe · Docs</title><meta name="description" content="How the hour works, what a line is in bytes, who pays, and what never goes in."><meta name="theme-color" content="#060504">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="scribe · Docs"><meta property="og:description" content="How the hour works, what a line is in bytes, who pays, and what never goes in."><meta property="og:image" content="/og.jpg"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="scribe · Docs"><meta name="twitter:description" content="How the hour works, what a line is in bytes, who pays, and what never goes in."><meta name="twitter:image" content="/og.jpg">
+<link rel="preload" href="/assets/fonts/is.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/mr.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/jb5.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/scribe.css">
+<script src="/assets/js/config.js"></script><script src="/assets/js/core.js" defer></script>
+</head><body>
+<div id="prog"></div><header class="top"><a class="wm" href="/">scribe<i></i></a>
+<nav><a href="/#story">How it works</a><a href="/#hour">The hour</a><a href="/#cost">Cost</a><a href="/chain">Chain</a><a href="/docs">Docs</a><a href="/status">Status</a></nav>
+<div class="x"><a class="btn sm" data-cfg="x" hidden target="_blank" rel="noopener">𝕏</a><a class="btn sm" data-cfg="buy" hidden target="_blank" rel="noopener">Buy $SCRIBE</a><a class="btn o sm" href="/write">Write a line</a></div><button class="burger" aria-label="menu">☰</button></header>
+<div class="menu"><a href="/">Home</a><a href="/write">Write a line</a><a href="/chain">Chain</a><a href="/#hour">The hour</a><a href="/docs">Docs</a><a href="/status">Status</a></div>
+<main><div class="wrap">
+<section class="ph"><div class="k rv">Docs</div><h1 data-split style="margin-top:18px">How scribe <em>works.</em></h1></section>
+<div class="docs">
+  <aside class="toc"><a href="#d-what">What it is</a><a href="#d-hour">The hour</a><a href="#d-line">A line</a><a href="#d-fee">Who pays</a><a href="#d-no">What never goes in</a><a href="#d-wall">The wall</a><a href="#d-keys">Keys</a><a href="#d-api">Open API</a><a href="#d-faq">Questions</a></aside>
+  <div>
+    <div class="dsec" id="d-what"><h3>What it is</h3>
+      <p>scribe is a coin, $SCRIBE, with one job. Every hour, the biggest buyer of the hour gets up to 80 bytes written into a real Bitcoin transaction. The coin's fees pay the Bitcoin fee. The line stays in Bitcoin forever.</p>
+      <p>The first line in Bitcoin was written by Satoshi in block 0, on 3 January 2009. It's still there.</p></div>
+    <div class="dsec" id="d-hour"><h3>The hour</h3>
+      <table class="tbl"><tr><th>Rule</th><th>What it means</th></tr>
+        <tr><td>window</td><td>Each UTC hour, from :00 to :59.</td></tr>
+        <tr><td>winner</td><td>The single biggest $SCRIBE buy in the window, in SOL. Ties go to the earlier transaction.</td></tr>
+        <tr><td>claim</td><td>The winner signs their line with the same wallet within 15 minutes after the hour closes.</td></tr>
+        <tr><td>no line</td><td>If no line arrives, nothing is written that hour.</td></tr>
+        <tr><td>write</td><td>The line goes out in the next block whose fee fits the cap below.</td></tr></table></div>
+    <div class="dsec" id="d-line"><h3>A line</h3>
+      <p>Up to 80 bytes of UTF-8 text, in one OP_RETURN output of a small transaction: one SegWit input, one change output, one data output. That's about 202 virtual bytes for a full line. <a class="lnk" href="/write">Write one</a> to see yours in bytes and script.</p>
+<pre>OP_RETURN OP_PUSHBYTES_11 676d2c20626974636f696e
+           └─ "gm, bitcoin", 11 bytes</pre>
+      <p>Emoji and accents take more than one byte each. The byte count is what counts.</p></div>
+    <div class="dsec" id="d-fee"><h3>Who pays</h3>
+      <p>$SCRIBE's creator fees are swapped to BTC and pay for every line. The winner pays nothing beyond their own buy.</p>
+      <p>A line waits for a block whose fee is at most $25. When Bitcoin is busy, it waits longer. It never skips.</p></div>
+    <div class="dsec" id="d-no"><h3>What never goes in</h3>
+      <p>Bitcoin keeps everything, so every line is checked before it's written. These are refused:</p>
+      <table class="tbl"><tr><th>Refused</th><th>Why</th></tr>
+        <tr><td>links</td><td>A line is words, not a place to send people.</td></tr>
+        <tr><td>private info</td><td>No names with addresses, numbers or secrets.</td></tr>
+        <tr><td>threats, slurs</td><td>If it hurts someone, it doesn't go in.</td></tr>
+        <tr><td>illegal content</td><td>Anything unlawful to publish.</td></tr></table>
+      <p>A refused line means nothing is written that hour.</p></div>
+    <div class="dsec" id="d-wall"><h3>The wall</h3>
+      <p>Every line we write is listed with its block height and txid, so anyone can check it on a Bitcoin explorer. The wall starts with block 0.</p></div>
+    <div class="dsec" id="d-keys"><h3>Keys</h3>
+      <p>We hold the Bitcoin wallet that writes the lines. Its address and every transaction it sends are public. It only ever sends OP_RETURN lines and change back to itself.</p></div>
+    <div class="dsec" id="d-api"><h3>Open API</h3>
+      <p>No key. CORS open.</p>
+<pre>GET /api/scribe?a=pulse    latest blocks, fees, BTC price, mempool,
+                           difficulty adjustment, hashrate
+GET /api/scribe?a=config   launch state</pre></div>
+    <div class="dsec" id="d-faq"><h3>Questions</h3>
+      <details><summary>Is it really in Bitcoin?</summary><p>Yes. OP_RETURN outputs are part of the transaction. Every full node stores them with the block.</p></details>
+      <details><summary>Can a line be deleted?</summary><p>No. Not by us, not by the winner, not by anyone.</p></details>
+      <details><summary>What if two people buy the same amount?</summary><p>The earlier transaction wins.</p></details>
+      <details><summary>Is it live?</summary><p>The Bitcoin data on this site is live. Writing opens when $SCRIBE launches.</p></details>
+    </div>
+  </div>
+</div>
+</div></main>
+<footer class="foot"><div class="wrap"><a class="wm" href="/" style="font-size:22px">scribe<i></i></a><span>Your words, written into Bitcoin. Forever.</span><span class="sp"><a href="/write">write</a><a href="/chain">chain</a><a href="/docs">docs</a><a href="/status">status</a><a data-cfg="x" hidden target="_blank" rel="noopener">𝕏</a></span></div></footer>
+</body></html>
