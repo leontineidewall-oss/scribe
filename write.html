@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>scribe · Write a line</title><meta name="description" content="Type your line and see it as Bitcoin will: bytes, script, size and what it costs right now."><meta name="theme-color" content="#060504">
+<title>SCRIBE · Write</title><meta name="description" content="Type your line and see it as Bitcoin will: bytes, script, size and what it costs right now."><meta name="theme-color" content="#060504">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:title" content="scribe · Write a line"><meta property="og:description" content="Type your line and see it as Bitcoin will: bytes, script, size and what it costs right now."><meta property="og:image" content="/og.jpg"><meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="scribe · Write a line"><meta name="twitter:description" content="Type your line and see it as Bitcoin will: bytes, script, size and what it costs right now."><meta name="twitter:image" content="/og.jpg">
+<meta property="og:title" content="SCRIBE · Write"><meta property="og:description" content="Type your line and see it as Bitcoin will: bytes, script, size and what it costs right now."><meta property="og:image" content="/og.jpg"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="SCRIBE · Write"><meta name="twitter:description" content="Type your line and see it as Bitcoin will: bytes, script, size and what it costs right now."><meta name="twitter:image" content="/og.jpg">
 <link rel="preload" href="/assets/fonts/is.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/mr.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/jb5.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/scribe.css">
 <script src="/assets/js/config.js"></script><script src="/assets/js/core.js" defer></script><script src="/assets/js/kit.js" defer></script><script src="/assets/js/blockfx.js" defer></script><script src="/assets/js/write.js" defer></script>
 </head><body>
-<div id="prog"></div><header class="top"><a class="wm" href="/">scribe<i></i></a>
+<div id="prog"></div><div class="toast" id="toast" role="status" aria-live="polite"></div><header class="top"><a class="wm" href="/">scribe<i></i></a>
 <nav><a href="/#story">How it works</a><a href="/#hour">The hour</a><a href="/#cost">Cost</a><a href="/chain">Chain</a><a href="/docs">Docs</a><a href="/status">Status</a></nav>
 <div class="x"><a class="btn sm" data-cfg="x" hidden target="_blank" rel="noopener">𝕏</a><a class="btn sm" data-cfg="buy" hidden target="_blank" rel="noopener">Buy $SCRIBE</a><a class="btn o sm" href="/write">Write a line</a></div><button class="burger" aria-label="menu">☰</button></header>
 <div class="menu"><a href="/">Home</a><a href="/write">Write a line</a><a href="/chain">Chain</a><a href="/#hour">The hour</a><a href="/docs">Docs</a><a href="/status">Status</a></div>
@@ -33,7 +33,7 @@
       <div><span>Bytes</span><b id="kB">—</b></div><div><span>Transaction size</span><b id="kV">—</b></div>
       <div><span>Next block now</span><b id="kF">—</b></div><div><span>In dollars</span><b id="kU">—</b></div>
     </div>
-    <div style="padding:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn o" id="go" disabled>Write it</button><span class="note" style="margin:0">writing opens at launch · each hour's winner writes here</span></div>
+    <div style="padding:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn o" id="go" disabled>Write it</button><button class="btn" id="cp">Copy</button><a class="btn" id="px" target="_blank" rel="noopener">Post it on 𝕏</a><span class="note" style="margin:0">writing opens at launch · each hour's winner writes here</span></div>
   </div>
 </div>
 <div style="height:120px"></div>

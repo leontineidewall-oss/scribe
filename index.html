@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>scribe</title><meta name="description" content="Every hour, the biggest $SCRIBE buyer gets 80 characters written into a real Bitcoin block. Forever."><meta name="theme-color" content="#060504">
+<title>SCRIBE</title><meta name="description" content="Every hour, the biggest $SCRIBE buyer gets 80 characters written into a real Bitcoin block. Forever."><meta name="theme-color" content="#060504">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:title" content="scribe"><meta property="og:description" content="Every hour, the biggest $SCRIBE buyer gets 80 characters written into a real Bitcoin block. Forever."><meta property="og:image" content="/og.jpg"><meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="scribe"><meta name="twitter:description" content="Every hour, the biggest $SCRIBE buyer gets 80 characters written into a real Bitcoin block. Forever."><meta name="twitter:image" content="/og.jpg">
+<meta property="og:title" content="SCRIBE"><meta property="og:description" content="Every hour, the biggest $SCRIBE buyer gets 80 characters written into a real Bitcoin block. Forever."><meta property="og:image" content="/og.jpg"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="SCRIBE"><meta name="twitter:description" content="Every hour, the biggest $SCRIBE buyer gets 80 characters written into a real Bitcoin block. Forever."><meta name="twitter:image" content="/og.jpg">
 <link rel="preload" href="/assets/fonts/is.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/mr.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/jb5.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/scribe.css">
 <script src="/assets/js/config.js"></script><script src="/assets/js/core.js" defer></script><script src="/assets/js/kit.js" defer></script><script src="/assets/js/blockfx.js" defer></script><script src="/assets/js/home.js" defer></script>
 </head><body>
-<div id="prog"></div><header class="top"><a class="wm" href="/">scribe<i></i></a>
+<div id="prog"></div><div class="toast" id="toast" role="status" aria-live="polite"></div><header class="top"><a class="wm" href="/">scribe<i></i></a>
 <nav><a href="/#story">How it works</a><a href="/#hour">The hour</a><a href="/#cost">Cost</a><a href="/chain">Chain</a><a href="/docs">Docs</a><a href="/status">Status</a></nav>
 <div class="x"><a class="btn sm" data-cfg="x" hidden target="_blank" rel="noopener">𝕏</a><a class="btn sm" data-cfg="buy" hidden target="_blank" rel="noopener">Buy $SCRIBE</a><a class="btn o sm" href="/write">Write a line</a></div><button class="burger" aria-label="menu">☰</button></header>
 <div class="menu"><a href="/">Home</a><a href="/write">Write a line</a><a href="/chain">Chain</a><a href="/#hour">The hour</a><a href="/docs">Docs</a><a href="/status">Status</a></div>
@@ -36,7 +36,8 @@
   <div class="gen">
     <div class="rv">
       <p class="quote">Satoshi put a newspaper headline into the very first Bitcoin block. <span>It's still there.</span> Every node on earth keeps a copy.</p>
-      <div class="facts"><div><span>Block</span><b>0</b></div><div><span>Mined</span><b id="gT">—</b></div><div><span>Age</span><b id="gA">—</b></div></div>
+      <div class="facts"><div><span>Mined</span><b id="gT">—</b></div><div><span>Age</span><b id="gA">—</b></div><div><span>Blocks since</span><b id="gB">—</b></div></div>
+      <p class="later"><b id="gL">—</b> blocks later, nobody has changed a single byte.</p>
     </div>
     <div class="hexbox rv d1"><div class="hd"><span>coinbase · block 0</span><span id="gH">—</span></div><div id="gX"></div></div>
   </div>
@@ -76,6 +77,8 @@
   <div class="k rv"><span class="live"></span>Live from the mempool</div>
   <h2 data-split>What a line <em>costs right now.</em></h2>
   <p class="lead rv">A full 80-byte line is one small transaction of about <span id="vb">202</span> virtual bytes. Priced at this minute's Bitcoin fees, paid from $SCRIBE's fees.</p>
+  <div class="lenrow rv"><label for="ln">Line length</label><input type="range" id="ln" min="1" max="80" value="80"><output id="lnO">80 bytes · 202 vB</output></div>
+  <div class="lenrow rv" style="margin-top:12px"><span class="demo" id="lnD"></span></div>
   <div class="feeT rv">
     <div class="row"><div>Lands in</div><div>Fee rate</div><div>Size</div><div>Sats</div><div>Dollars</div></div>
     <div class="row hot" data-k="fastest"><div class="m">Next block</div><div class="m r">—</div><div class="m">— vB</div><div class="m s">—</div><div><b class="u">—</b></div></div>
