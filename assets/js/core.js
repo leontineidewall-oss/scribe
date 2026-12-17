@@ -46,7 +46,10 @@ function chrome(){
   // buttons that only exist once the coin is live
   const C = window.SCRIBE_CONFIG || {}; $$("[data-cfg]").forEach(a => { const v = C[a.dataset.cfg]; if (v) { a.href = v; a.hidden = false; } else a.hidden = true; });
 }
-let PULSE = null; const PL = [];
-async function pulse(){ try { PULSE = await API("pulse"); } catch (e) { PULSE = PULSE || null; } PL.forEach(f => f(PULSE)); return PULSE; }
+let PULSE = null, LASTH = null; const PL = [];
+async function pulse(){ try { PULSE = await API("pulse"); } catch (e) { PULSE = PULSE || null; } PL.forEach(f => f(PULSE));
+  if (PULSE && PULSE.height) { if (LASTH != null && PULSE.height > LASTH) newBlock(PULSE.blocks[0]); LASTH = PULSE.height; } return PULSE; }
+// a new Bitcoin block just landed: say so, briefly
+function newBlock(b){ const t = $("#toast"); if (!t || !b) return; t.innerHTML = `<i></i><span>New Bitcoin block</span><b>#${F.num(b.height)}</b><em>${F.num(b.tx)} tx</em>`; t.classList.add("on"); clearTimeout(newBlock.t); newBlock.t = setTimeout(() => t.classList.remove("on"), 6000); window.dispatchEvent(new CustomEvent("newblock", { detail: b })); }
 const onPulse = f => { PL.push(f); if (PULSE) f(PULSE); };
 if (document.readyState === "loading") window.addEventListener("DOMContentLoaded", chrome); else chrome();

@@ -2,7 +2,7 @@
 (() => {
   const mob = () => innerWidth < 760;
   const LINES = ["gm, bitcoin", "we were here", "hello, future"];
-  BlockFX.mount($("#hc"), { lines: LINES, layout: (W, H) => W < 760 ? { cx: W * .5, cy: H * .24, s: W * .2 } : { cx: W * .79, cy: H * .45, s: Math.min(W, H) * .135 } });
+  const HERO = BlockFX.mount($("#hc"), { lines: LINES, parallax: 26, layout: (W, H) => W < 760 ? { cx: W * .5, cy: H * .24, s: W * .2 } : { cx: W * .79, cy: H * .45, s: Math.min(W, H) * .135 } });
 
   // live strip, cost, chain
   let P = null;
@@ -11,7 +11,9 @@
   onPulse(p => { P = p; if (!p) { ["#pH", "#pA", "#pF", "#pP"].forEach(s => $(s).textContent = "—"); $("#strip").innerHTML = '<div class="empty" style="flex:1">Bitcoin explorers aren\'t answering right now. Try again in a minute.</div>'; return; }
     glide($("#pH"), p.height, v => F.num(v)); tick(); $("#pF").textContent = p.fees ? p.fees.fastest + " sat/vB" : "—"; glide($("#pP"), p.price, v => F.usd(v));
     $("#sNext").textContent = p.height ? "next block #" + F.num(p.height + 1) : "next block —";
+    if (p.height) { glide($("#gB"), p.height, v => F.num(v)); $("#gL").textContent = F.num(p.height); }
     cost(); strip(); vitals(); });
+  addEventListener("newblock", () => { HERO.st.flash = 1; });
   pulse(); setInterval(pulse, 15000);
 
   // block 0, decoded for real from its coinbase bytes
@@ -56,9 +58,11 @@
   drawClock(); setInterval(drawClock, 1000);
 
   // what a line costs
-  const VB = LINE.vsize(80); $("#vb").textContent = VB;
+  let VB = LINE.vsize(80); $("#vb").textContent = VB; const SAMPLE = "Your words, written into Bitcoin. Forever. One line, every hour, from now on....";
+  const ln = $("#ln"); const len = () => { const n = +ln.value; VB = LINE.vsize(n); $("#lnO").textContent = n + (n === 1 ? " byte" : " bytes") + " · " + VB + " vB"; $("#lnD").innerHTML = SAMPLE.slice(0, n).replace(/&/g, "&amp;").replace(/</g, "&lt;") + "<i></i>"; cost(); };
+  ln.addEventListener("input", len);
   function cost(){ const f = P && P.fees, pr = P && P.price; $$(".feeT .row[data-k]").forEach(r => { const rate = f ? f[r.dataset.k] : null, s = rate != null ? rate * VB : null;
-      $(".r", r).textContent = rate != null ? rate + " sat/vB" : "—"; $$(".m", r)[2].textContent = VB + " vB"; $(".s", r).textContent = sats(s); $(".u", r).textContent = s != null && pr ? "$" + (s / 1e8 * pr).toFixed(2) : "—"; });
+      $(".r", r).textContent = rate != null ? rate + " sat/vB" : "—"; $$(".m", r)[2].textContent = VB + " vB"; $("#vb").textContent = VB; $(".s", r).textContent = sats(s); $(".u", r).textContent = s != null && pr ? "$" + (s / 1e8 * pr).toFixed(2) : "—"; });
     $("#fsrc").textContent = f ? "fees from " + f.src + " · BTC " + F.usd(pr) + " · updated " + new Date().toLocaleTimeString() : ""; }
 
   // the chain strip
@@ -74,5 +78,6 @@
     $("#vHr").textContent = h && h.hashrate ? F.num(h.hashrate / 1e18) : "—";
     const left = P.height ? 1050000 - P.height : null; $("#vHv").textContent = left != null ? F.num(left) : "—"; $("#vHvs").textContent = left != null ? "blocks · about " + F.num(left * 10 / 1440) + " days" : "blocks to go"; }
 
+  len();
   BlockFX.mount($("#ec"), { lines: ["say something forever"], layout: (W, H) => ({ cx: W * .5, cy: H * .28, s: Math.min(W, H) * (W < 760 ? .17 : .11) }) });
 })();

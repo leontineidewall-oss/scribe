@@ -5,7 +5,8 @@ const BlockFX = (() => {
   const DOT = (() => { const c = document.createElement("canvas"); c.width = c.height = 32; const x = c.getContext("2d"), g = x.createRadialGradient(16, 16, 0, 16, 16, 16); g.addColorStop(0, "rgba(255,214,170,1)"); g.addColorStop(1, "rgba(255,214,170,0)"); x.fillStyle = g; x.fillRect(0, 0, 32, 32); return c; })();
   function mount(cv, o){ o = Object.assign({ lines: ["gm, bitcoin"], chain: true }, o);
     const x = cv.getContext("2d"); let W, H, dpr, L, room, body, G, parts = [], dust = [], raf = 0, vis = false, t0 = performance.now(), last = t0;
-    const st = { text: null, lit: 1 }; const cache = { c: document.createElement("canvas"), txt: null, u: 9 };
+    const st = { text: null, lit: 1, flash: 0 }; let ox = 0, oy = 0, tx = 0, ty = 0;
+    if (o.parallax) addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); if (e.clientY > r.bottom) return; tx = ((e.clientX - r.left) / r.width - .5) * o.parallax; ty = ((e.clientY - r.top) / r.height - .5) * o.parallax * .6; }, { passive: true }); const cache = { c: document.createElement("canvas"), txt: null, u: 9 };
     function size(){ dpr = Math.min(2, devicePixelRatio || 1); const b = cv.getBoundingClientRect(); W = b.width; H = b.height; if (!W || !H) return; cv.width = W * dpr; cv.height = H * dpr;
       L = o.layout(W, H); const { cx, cy, s } = L; G = K.geo(cx, cy, s); const fy = G.M2[1] + 1;
       room = document.createElement("canvas"); room.width = W * dpr; room.height = H * dpr; const r = room.getContext("2d"); r.scale(dpr, dpr);
@@ -27,12 +28,14 @@ const BlockFX = (() => {
       else if (phase === 2) { if (pt > .03) { pt = 0; typed--; if (typed <= 0) { typed = 0; phase = 0; li++; } } }
       return line.slice(0, typed); }
     function frame(now){ raf = 0; if (!W) return; const dt = Math.min(.05, (now - last) / 1000); last = now; const t = (now - t0) / 1000; const { s } = L;
-      x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(room, 0, 0); x.drawImage(body, 0, 0); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ox += (tx - ox) * Math.min(1, dt * 4); oy += (ty - oy) * Math.min(1, dt * 4); st.flash = Math.max(0, st.flash - dt * .6);
+      x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(room, 0, 0); x.drawImage(body, ox * dpr, oy * dpr); x.setTransform(dpr, 0, 0, dpr, ox * dpr, oy * dpr);
+      if (st.flash > 0) { x.save(); x.globalCompositeOperation = "lighter"; K.glow(x, L.cx, L.cy, s * 3.2, [[0, `rgba(255,170,80,${.35 * st.flash})`], [1, "rgba(255,148,40,0)"]]); x.restore(); }
       const txt = typeStep(dt), rows = 10, y = 8 + 5 * (86 / (rows - 1)), fs = 7.4, big = fs * 1.35; let curU = 9;
       if (txt !== cache.txt) { cache.txt = txt; const c = cache.c, cx3 = c.getContext("2d"); cx3.setTransform(1, 0, 0, 1, 0, 0); cx3.clearRect(0, 0, c.width, c.height); cx3.setTransform(dpr, 0, 0, dpr, 0, 0);
         K.onFace(cx3, G.M, G.R, G.V, () => { cx3.font = `500 ${big}px JB, monospace`; cx3.textBaseline = "middle"; const fit = Math.min(1, 84 / Math.max(1, cx3.measureText(txt).width));
           cx3.save(); cx3.translate(7, y); cx3.scale(fit, 1); cx3.shadowColor = "rgba(255,148,40,1)"; cx3.shadowBlur = 8; cx3.fillStyle = "rgba(255,214,160,1)"; cx3.fillText(txt, 0, 0); cx3.restore(); cache.u = 9 + cx3.measureText(txt).width * fit; }); }
-      curU = cache.u; x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = "lighter"; x.drawImage(cache.c, 0, 0); x.restore();
+      curU = cache.u; x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = "lighter"; x.drawImage(cache.c, ox * dpr, oy * dpr); x.restore();
       if (Math.floor(t * 1.8) % 2 === 0 || phase !== 1) K.onFace(x, G.M, G.R, G.V, () => { x.save(); x.globalCompositeOperation = "lighter"; x.fillStyle = "rgba(255,176,90,1)"; x.fillRect(curU, y - big * .6, big * .55, big * 1.2); x.restore(); });
       // glyphs leave from the cursor
       const p0 = K.add(K.add(G.M, G.V, y / 100), G.R, (curU + 4) / 100);
